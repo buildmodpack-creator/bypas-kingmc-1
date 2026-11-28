@@ -1,0 +1,59 @@
+package com.kingmc.addon.mixin;
+
+import com.kingmc.addon.modules.*;
+import net.minecraft.client.network.ClientPlayerEntity;
+import net.minecraft.network.packet.c2s.play.PlayerMoveC2SPacket;
+import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.ModifyVariable;
+import org.spongepowered.asm.mixin.injection.Redirect;
+
+@Mixin(ClientPlayerEntity.class)
+public abstract class MixinClientPlayerEntity {
+
+    @ModifyVariable(method = "sendMovementPackets", at = @At("STORE"), ordinal = 0)
+    private boolean modifyOnGround(boolean original) {
+        if (AntiCheatBypass.groundSpoofActive) return true;
+        if (AntiFlyDetect.forceLandFrame)       return true;
+        return original;
+    }
+
+    @Redirect(
+        method = "sendMovementPackets",
+        at = @At(value = "INVOKE",
+                 target = "Lnet/minecraft/client/network/ClientPlayNetworkHandler;sendPacket(Lnet/minecraft/network/packet/Packet;)V",
+                 ordinal = 0)
+    )
+    private void interceptPositionPacket(
+        net.minecraft.client.network.ClientPlayNetworkHandler handler,
+        net.minecraft.network.packet.Packet<?> packet
+    ) {
+        if (AntiCheatBypass.holdPacket) return;
+
+        if (AntiFlyDetect.useSpoofedY && packet instanceof PlayerMoveC2SPacket.PositionAndOnGround p) {
+            handler.sendPacket(new PlayerMoveC2SPacket.PositionAndOnGround(
+                p.getX(), AntiFlyDetect.spoofedY, p.getZ(), p.isOnGround()));
+            return;
+        }
+
+        if (FreeCamBypass.overridePos && packet instanceof PlayerMoveC2SPacket.PositionAndOnGround) {
+            handler.sendPacket(new PlayerMoveC2SPacket.PositionAndOnGround(
+                FreeCamBypass.spoofX, FreeCamBypass.spoofY, FreeCamBypass.spoofZ, true));
+            return;
+        }
+
+        if (packet instanceof PlayerMoveC2SPacket.Full p) {
+            float yaw   = FreeCamBypass.overrideRot      ? FreeCamBypass.spoofYaw
+                        : AntiESPBypass.overrideRotation  ? AntiESPBypass.clampedYaw   : p.getYaw(0);
+            float pitch = FreeCamBypass.overrideRot      ? FreeCamBypass.spoofPitch
+                        : AntiESPBypass.overrideRotation  ? AntiESPBypass.clampedPitch  : p.getPitch(0);
+            double x = FreeCamBypass.overridePos ? FreeCamBypass.spoofX : p.getX(0);
+            double y = FreeCamBypass.overridePos ? FreeCamBypass.spoofY : (AntiFlyDetect.useSpoofedY ? AntiFlyDetect.spoofedY : p.getY(0));
+            double z = FreeCamBypass.overridePos ? FreeCamBypass.spoofZ : p.getZ(0);
+            handler.sendPacket(new PlayerMoveC2SPacket.Full(x, y, z, yaw, pitch, p.isOnGround()));
+            return;
+        }
+
+        handler.sendPacket(packet);
+    }
+}
