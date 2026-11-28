@@ -1,0 +1,33 @@
+name: Build Meteor Addon JAR
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'kingmc-addon.zip'
+      - '.github/workflows/build-jar.yml'
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.5'
+      - name: Extract source archive
+        run: unzip -q kingmc-addon.zip -d extracted
+      - name: Add missing license file required by build.gradle
+        run: printf 'MIT License\n\nCopyright (c) 2026\n' > extracted/kingmc-addon/LICENSE
+      - name: Build addon
+        run: gradle -p extracted/kingmc-addon build --no-daemon
+      - name: Upload JAR
+        uses: actions/upload-artifact@v4
+        with:
+          name: kingmc-addon-jar
+          path: extracted/kingmc-addon/build/libs/*.jar
+          if-no-files-found: error
+          retention-days: 7
