@@ -6,8 +6,13 @@ import meteordevelopment.meteorclient.settings.*;
 import meteordevelopment.meteorclient.systems.modules.Module;
 import meteordevelopment.orbit.EventHandler;
 import net.minecraft.block.*;
+import net.minecraft.block.entity.*;
 import net.minecraft.network.packet.s2c.play.BlockUpdateS2CPacket;
 import net.minecraft.util.math.BlockPos;
+
+import java.util.Collections;
+import java.util.HashSet;
+import java.util.Set;
 
 public class AntiXRayBypass extends Module {
 
@@ -16,13 +21,7 @@ public class AntiXRayBypass extends Module {
     private final Setting<Boolean> blockUpdateTrack = sgGeneral.add(new BoolSetting.Builder()
         .name("block-update-tracking").defaultValue(true).build());
 
-    private final Setting<Boolean> seedMode = sgGeneral.add(new BoolSetting.Builder()
-        .name("seed-mode").defaultValue(false).build());
-
-    private final Setting<Long> worldSeed = sgGeneral.add(new LongSetting.Builder()
-        .name("world-seed").defaultValue(0L).build());
-
-    private final java.util.Set<BlockPos> revealedPositions = new java.util.HashSet<>();
+    private final Set<BlockPos> revealedPositions = new HashSet<>();
 
     public AntiXRayBypass() {
         super(KingMCCategory.CATEGORY, "anti-xray-bypass",
@@ -51,4 +50,5 @@ public class AntiXRayBypass extends Module {
     }
 
     public boolean isRevealed(BlockPos pos) { return revealedPositions.contains(pos); }
+    public Set<BlockPos> getRevealed() { return Collections.unmodifiableSet(revealedPositions); }
 }
