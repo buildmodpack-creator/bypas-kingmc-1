@@ -9,6 +9,7 @@ import meteordevelopment.meteorclient.utils.render.color.SettingColor;
 import meteordevelopment.orbit.EventHandler;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.item.*;
+import net.minecraft.registry.Registries;
 
 public class RaidESP extends Module {
 
@@ -62,13 +63,12 @@ public class RaidESP extends Module {
     }
 
     private boolean isArmorHeavy(PlayerEntity p) {
-        int heavy = 0;
+        int score = 0;
         for (ItemStack stack : p.getArmorItems()) {
-            if (stack.getItem() instanceof ArmorItem ai) {
-                if (ai.getMaterial() == ArmorMaterials.NETHERITE
-                 || ai.getMaterial() == ArmorMaterials.DIAMOND) heavy++;
-            }
+            String id = Registries.ITEM.getId(stack.getItem()).toString();
+            if (id.startsWith("minecraft:netherite_")) score += 2;
+            else if (id.startsWith("minecraft:diamond_")) score++;
         }
-        return heavy >= 3;
+        return score >= 4;
     }
-                }
+}
