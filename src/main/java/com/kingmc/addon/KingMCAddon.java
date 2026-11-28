@@ -24,7 +24,8 @@ public class KingMCAddon extends MeteorAddon {
         Modules.get().add(new AntiDupeDetect());
         Modules.get().add(new AntiBan());
         Modules.get().add(new FreeCamBypass());
-        LOG.info("KingMC Addon loaded — 10 modules registered.");
+        Modules.get().add(new DeepESP());
+        LOG.info("KingMC Addon loaded — 11 modules registered.");
     }
 
     @Override
