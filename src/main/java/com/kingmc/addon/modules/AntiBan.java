@@ -6,7 +6,7 @@ import meteordevelopment.meteorclient.events.world.TickEvent;
 import meteordevelopment.meteorclient.settings.*;
 import meteordevelopment.meteorclient.systems.modules.Module;
 import meteordevelopment.orbit.EventHandler;
-import net.minecraft.network.packet.s2c.play.DisconnectS2CPacket;
+import net.minecraft.network.packet.s2c.common.DisconnectS2CPacket;
 
 import java.util.ArrayDeque;
 import java.util.Deque;
@@ -88,4 +88,4 @@ public class AntiBan extends Module {
         if (!reconnectGuard.get()) return true;
         return (System.currentTimeMillis() - lastKickMs) >= (reconnectDelaySec.get() * 1000L);
     }
-            }
+                        }
