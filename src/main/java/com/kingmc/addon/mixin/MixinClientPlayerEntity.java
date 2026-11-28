@@ -35,22 +35,28 @@ public abstract class MixinClientPlayerEntity {
             double y = FreeCamBypass.overridePos ? FreeCamBypass.spoofY
                      : AntiFlyDetect.useSpoofedY ? AntiFlyDetect.spoofedY : p.getY(0);
             double z = FreeCamBypass.overridePos ? FreeCamBypass.spoofZ : p.getZ(0);
-            boolean onGround = AntiCheatBypass.groundSpoofActive || AntiFlyDetect.forceLandFrame || p.isOnGround();
-            handler.sendPacket(new PlayerMoveC2SPacket.PositionAndOnGround(x, y, z, onGround, p.horizontalCollision()));
+            boolean onGround = AntiCheatBypass.groundSpoofActive
+                            || AntiFlyDetect.forceLandFrame
+                            || p.isOnGround();
+            handler.sendPacket(new PlayerMoveC2SPacket.PositionAndOnGround(
+                x, y, z, onGround, p.horizontalCollision()));
             return;
         }
 
         if (packet instanceof PlayerMoveC2SPacket.Full p) {
-            float yaw   = FreeCamBypass.overrideRot     ? FreeCamBypass.spoofYaw
-                        : AntiESPBypass.overrideRotation ? AntiESPBypass.clampedYaw   : p.getYaw(0);
-            float pitch = FreeCamBypass.overrideRot     ? FreeCamBypass.spoofPitch
-                        : AntiESPBypass.overrideRotation ? AntiESPBypass.clampedPitch  : p.getPitch(0);
+            float yaw   = FreeCamBypass.overrideRot      ? FreeCamBypass.spoofYaw
+                        : AntiESPBypass.overrideRotation  ? AntiESPBypass.clampedYaw   : p.getYaw(0);
+            float pitch = FreeCamBypass.overrideRot      ? FreeCamBypass.spoofPitch
+                        : AntiESPBypass.overrideRotation  ? AntiESPBypass.clampedPitch  : p.getPitch(0);
             double x = FreeCamBypass.overridePos ? FreeCamBypass.spoofX : p.getX(0);
             double y = FreeCamBypass.overridePos ? FreeCamBypass.spoofY
                      : AntiFlyDetect.useSpoofedY ? AntiFlyDetect.spoofedY : p.getY(0);
             double z = FreeCamBypass.overridePos ? FreeCamBypass.spoofZ : p.getZ(0);
-            boolean onGround = AntiCheatBypass.groundSpoofActive || AntiFlyDetect.forceLandFrame || p.isOnGround();
-            handler.sendPacket(new PlayerMoveC2SPacket.Full(x, y, z, yaw, pitch, onGround, p.horizontalCollision()));
+            boolean onGround = AntiCheatBypass.groundSpoofActive
+                            || AntiFlyDetect.forceLandFrame
+                            || p.isOnGround();
+            handler.sendPacket(new PlayerMoveC2SPacket.Full(
+                x, y, z, yaw, pitch, onGround, p.horizontalCollision()));
             return;
         }
 
