@@ -31,8 +31,13 @@ jobs:
           restore-keys: |
             ${{ runner.os }}-gradle-
 
-      - name: Grant execute permission
-        run: chmod +x gradlew
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.12'
+
+      - name: Generate wrapper
+        run: gradle wrapper --gradle-version 8.12
 
       - name: Build with Gradle
         run: ./gradlew build
