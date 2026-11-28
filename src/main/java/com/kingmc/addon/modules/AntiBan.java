@@ -41,7 +41,7 @@ public class AntiBan extends Module {
 
     public AntiBan() {
         super(KingMCCategory.CATEGORY, "anti-ban",
-              "Multi-layer ban reduction: packet sanity, chat humanise, staff detect, flag counter.");
+              "Multi-layer ban reduction: chat humanise, reconnect guard, flag counter.");
     }
 
     @Override
@@ -65,20 +65,16 @@ public class AntiBan extends Module {
 
         if (flagWarning.get() && localFlagCount >= flagWarnAt.get()) {
             mc.player.sendMessage(
-                net.minecraft.text.Text.literal("[AntiBan] ⚠ Flag count ~" + localFlagCount + " — consider cooling down."), true);
+                net.minecraft.text.Text.literal("[AntiBan] ⚠ Flag ~" + localFlagCount + " — cool down."), true);
             localFlagCount = 0;
         }
     }
 
     @EventHandler
     private void onPacketReceive(PacketEvent.Receive event) {
-        if (event.packet instanceof DisconnectS2CPacket pkt) {
+        if (event.packet instanceof DisconnectS2CPacket) {
             lastKickMs = System.currentTimeMillis();
-            String reason = pkt.getReason().getString().toLowerCase();
-            if (reason.contains("cheat") || reason.contains("fly")
-             || reason.contains("speed") || reason.contains("hack")) {
-                localFlagCount += 10;
-            }
+            localFlagCount += 5;
         }
     }
 
@@ -88,4 +84,4 @@ public class AntiBan extends Module {
         if (!reconnectGuard.get()) return true;
         return (System.currentTimeMillis() - lastKickMs) >= (reconnectDelaySec.get() * 1000L);
     }
-                        }
+}
