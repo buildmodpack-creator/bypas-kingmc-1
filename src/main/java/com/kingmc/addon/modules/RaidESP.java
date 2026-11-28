@@ -59,7 +59,11 @@ public class RaidESP extends Module {
         Item off  = p.getOffHandStack().getItem();
         return main instanceof SwordItem || main instanceof BowItem
             || main instanceof CrossbowItem || main instanceof EndCrystalItem
-            || off instanceof TotemOfUndyingItem || isArmorHeavy(p);
+            || isTotem(off) || isArmorHeavy(p);
+    }
+
+    private boolean isTotem(Item item) {
+        return Registries.ITEM.getId(item).toString().equals("minecraft:totem_of_undying");
     }
 
     private boolean isArmorHeavy(PlayerEntity p) {
