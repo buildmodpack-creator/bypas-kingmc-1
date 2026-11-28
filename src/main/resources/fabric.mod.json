@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "id": "kingmc-addon",
+  "version": "${version}",
+  "name": "KingMC Addon",
+  "description": "Meteor Client addon for kingmc.vn / kingsmp",
+  "authors": ["kingmc"],
+  "license": "MIT",
+  "environment": "client",
+  "entrypoints": {
+    "meteor": [
+      "com.kingmc.addon.KingMCAddon"
+    ]
+  },
+  "mixins": [
+    "kingmc-addon.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.16.9",
+    "minecraft": "1.21.4",
+    "meteor-client": "*"
+  }
+}
