@@ -3,7 +3,6 @@ package com.kingmc.addon;
 import com.kingmc.addon.category.KingMCCategory;
 import com.kingmc.addon.modules.*;
 import meteordevelopment.meteorclient.addons.MeteorAddon;
-import meteordevelopment.meteorclient.systems.modules.Categories;
 import meteordevelopment.meteorclient.systems.modules.Modules;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -15,9 +14,6 @@ public class KingMCAddon extends MeteorAddon {
     @Override
     public void onInitialize() {
         LOG.info("KingMC Addon initializing...");
-
-        // Đăng ký category TRƯỚC khi add module
-        Categories.add(KingMCCategory.CATEGORY);
 
         Modules.get().add(new RaidESP());
         Modules.get().add(new SusChunkFinder());
