@@ -45,16 +45,19 @@ public class PacketFix extends Module {
         if (mc.player == null) return;
 
         if (absorbCorrections.get() && event.packet instanceof PlayerPositionLookS2CPacket pkt) {
-            var change = pkt.getChange();
-            double dx = Math.abs(change.x - mc.player.getX());
-            double dy = Math.abs(change.y - mc.player.getY());
-            double dz = Math.abs(change.z - mc.player.getZ());
+            // 1.21.4 — dùng teleport destination fields trực tiếp
+            double serverX = pkt.position().x;
+            double serverY = pkt.position().y;
+            double serverZ = pkt.position().z;
+
+            double dx = Math.abs(serverX - mc.player.getX());
+            double dy = Math.abs(serverY - mc.player.getY());
+            double dz = Math.abs(serverZ - mc.player.getZ());
             double dist = Math.sqrt(dx*dx + dy*dy + dz*dz);
 
             if (dist < correctionThreshold.get()) {
                 event.cancel();
                 suppressedCorrections++;
-                return;
             }
         }
     }
@@ -77,7 +80,7 @@ public class PacketFix extends Module {
         if (mc.player == null) return;
         if (suppressedCorrections > 0 && suppressedCorrections % 10 == 0) {
             mc.player.sendMessage(net.minecraft.text.Text.literal(
-                "[PacketFix] Đã hấp thụ " + suppressedCorrections + " corrections."), true);
+                "[PacketFix] Hấp thụ " + suppressedCorrections + " corrections."), true);
         }
     }
 }
