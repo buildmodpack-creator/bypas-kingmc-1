@@ -12,12 +12,13 @@ public class KingMCAddon extends MeteorAddon {
     public static final Logger LOG = LoggerFactory.getLogger("KingMC-Addon");
 
     @Override
+    public void onRegisterCategories() {
+        Modules.registerCategory(KingMCCategory.CATEGORY);
+    }
+
+    @Override
     public void onInitialize() {
         LOG.info("KingMC Addon initializing...");
-
-        // Ép load KingMCCategory trước để category được register
-        var cat = KingMCCategory.CATEGORY;
-        LOG.info("Category registered: " + cat.name);
 
         Modules.get().add(new RaidESP());
         Modules.get().add(new SusChunkFinder());
