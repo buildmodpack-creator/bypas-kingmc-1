@@ -183,12 +183,12 @@ public class ElytraMaceSwap extends Module {
             var item = mc.player.getInventory().getStack(i).getItem();
             var id   = Registries.ITEM.getId(item).toString();
             if (id.equals("minecraft:elytra")) continue;
-            if (item instanceof ArmorItem ai) {
-                // 1.21.4 — dùng getType().getEquipmentSlot()
-                var slot = ai.getType().getEquipmentSlot();
-                if (slot == EquipmentSlot.CHEST) { swapToChest(i); return; }
-            }
-        }
+           if (item instanceof ArmorItem) {
+    var id2 = Registries.ITEM.getId(item).toString();
+    if (id2.contains("chestplate") || id2.contains("tunic")) {
+        swapToChest(i); return;
+    }
+}        }
     }
 
     private void swapToChest(int invSlot) {
