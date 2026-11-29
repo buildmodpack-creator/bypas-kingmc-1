@@ -18,11 +18,8 @@ public class AutoEat extends Module {
     private final Setting<Double> hpThreshold = sg.add(new DoubleSetting.Builder()
         .name("hp-threshold").defaultValue(14).min(1).sliderMax(20).build());
 
-    private boolean eating = false;
-
     public AutoEat() {
-        super(KingMCCategory.CATEGORY, "auto-eat",
-              "Tự động ăn khi đói hoặc máu thấp.");
+        super(KingMCCategory.CATEGORY, "auto-eat", "Tự động ăn khi đói hoặc máu thấp.");
     }
 
     @EventHandler
@@ -32,29 +29,25 @@ public class AutoEat extends Module {
         boolean needEat = mc.player.getHungerManager().getFoodLevel() < hungerThreshold.get()
                        || mc.player.getHealth() < hpThreshold.get();
 
-        if (!needEat) {
-            if (eating) {
-                mc.options.useKey.setPressed(false);
-                eating = false;
-            }
-            return;
-        }
+        if (!needEat) return;
 
-        // Tìm food trong hotbar
         int foodSlot = -1;
-        int prev = mc.player.getInventory().selectedSlot;
         for (int i = 0; i < 9; i++) {
             var item = mc.player.getInventory().getStack(i).getItem();
-            if (item instanceof FoodItem || item instanceof SuspiciousStewItem
-             || item instanceof GoldenAppleItem) {
-                foodSlot = i; break;
-            }
+            if (isFood(item)) { foodSlot = i; break; }
         }
         if (foodSlot == -1) return;
 
+        int prev = mc.player.getInventory().selectedSlot;
         mc.player.getInventory().selectedSlot = foodSlot;
         mc.interactionManager.interactItem(mc.player, Hand.MAIN_HAND);
         mc.options.useKey.setPressed(true);
-        eating = true;
+        mc.player.getInventory().selectedSlot = prev;
     }
-              }
+
+    private boolean isFood(Item item) {
+        // 1.21.4 — dùng food component thay vì instanceof
+        return item.getComponents().contains(
+            net.minecraft.component.DataComponentTypes.FOOD);
+    }
+}
