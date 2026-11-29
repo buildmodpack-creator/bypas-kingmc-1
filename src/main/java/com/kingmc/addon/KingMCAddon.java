@@ -3,6 +3,7 @@ package com.kingmc.addon;
 import com.kingmc.addon.category.KingMCCategory;
 import com.kingmc.addon.modules.*;
 import com.kingmc.addon.modules.pvp.*;
+import com.kingmc.addon.modules.raid.*;
 import meteordevelopment.meteorclient.addons.MeteorAddon;
 import meteordevelopment.meteorclient.systems.modules.Modules;
 import org.slf4j.Logger;
@@ -46,7 +47,19 @@ public class KingMCAddon extends MeteorAddon {
         Modules.get().add(new CrystalMacro());
         Modules.get().add(new ElytraMaceSwap());
 
-        LOG.info("KingMC Addon loaded — 21 modules registered.");
+        // Raid
+        Modules.get().add(new BaseFinder());
+        Modules.get().add(new AutoTotem());
+        Modules.get().add(new Velocity());
+        Modules.get().add(new Criticals());
+        Modules.get().add(new AutoEat());
+        Modules.get().add(new SelfDestruct());
+        Modules.get().add(new FakeStats());
+        Modules.get().add(new AutoPearl());
+        Modules.get().add(new HoleESP());
+        Modules.get().add(new PrimeChunkFinder());
+
+        LOG.info("KingMC Addon loaded — 31 modules registered.");
     }
 
     @Override
