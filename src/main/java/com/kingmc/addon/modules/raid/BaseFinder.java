@@ -25,9 +25,6 @@ public class BaseFinder extends Module {
     private final Setting<Integer> threshold = sg.add(new IntSetting.Builder()
         .name("score-threshold").defaultValue(25).min(1).sliderMax(500).build());
 
-    private final Setting<Boolean> showScore = sg.add(new BoolSetting.Builder()
-        .name("show-score").defaultValue(true).build());
-
     private final Setting<Boolean> showBeacon = sg.add(new BoolSetting.Builder()
         .name("highlight-beacon").defaultValue(true).build());
 
@@ -37,8 +34,8 @@ public class BaseFinder extends Module {
     private final Setting<SettingColor> beaconColor = sg.add(new ColorSetting.Builder()
         .name("beacon-color").defaultValue(new SettingColor(255, 215, 0, 200)).build());
 
-    private final Map<ChunkPos, Integer>  flagged = new LinkedHashMap<>();
-    private final List<BlockPos>          beacons = new ArrayList<>();
+    private final Map<ChunkPos, Integer> flagged = new LinkedHashMap<>();
+    private final List<BlockPos>         beacons = new ArrayList<>();
     private int tick = 0;
 
     public BaseFinder() {
@@ -68,14 +65,15 @@ public class BaseFinder extends Module {
                 for (Map.Entry<BlockPos, BlockEntity> e : chunk.getBlockEntities().entrySet()) {
                     BlockEntity be = e.getValue();
                     if (be instanceof ChestBlockEntity || be instanceof TrappedChestBlockEntity) score += 5;
-                    else if (be instanceof ShulkerBoxBlockEntity)   score += 10;
-                    else if (be instanceof BarrelBlockEntity)       score += 4;
-                    else if (be instanceof HopperBlockEntity)       score += 3;
-                    else if (be instanceof FurnaceBlockEntity || be instanceof BlastFurnaceBlockEntity) score += 2;
-                    else if (be instanceof BeaconBlockEntity)       { score += 20; beacons.add(e.getKey()); }
-                    else if (be instanceof MobSpawnerBlockEntity)   score += 8;
+                    else if (be instanceof ShulkerBoxBlockEntity)      score += 10;
+                    else if (be instanceof BarrelBlockEntity)          score += 4;
+                    else if (be instanceof HopperBlockEntity)          score += 3;
+                    else if (be instanceof FurnaceBlockEntity
+                          || be instanceof BlastFurnaceBlockEntity
+                          || be instanceof SmokerBlockEntity)          score += 2;
+                    else if (be instanceof BeaconBlockEntity)          { score += 20; beacons.add(e.getKey()); }
+                    else if (be instanceof MobSpawnerBlockEntity)      score += 8;
                     else if (be instanceof EnchantingTableBlockEntity) score += 3;
-                    else if (be instanceof AnvilBlockEntity)        score += 2;
                 }
                 if (score >= threshold.get()) flagged.put(cp, score);
             }
@@ -105,4 +103,4 @@ public class BaseFinder extends Module {
     }
 
     public Map<ChunkPos, Integer> getFlagged() { return flagged; }
-  }
+}
