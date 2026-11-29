@@ -17,20 +17,16 @@ public class SelfDestruct extends Module {
 
     @EventHandler
     private void onTick(TickEvent.Pre event) {
-        if (!triggered) {
-            triggered = true;
-            for (Module m : Modules.get().getAll()) {
-                if (m == this) continue;
-                if (m.isActive()) m.toggle();
-            }
-            if (mc.player != null) {
-                mc.player.sendMessage(
-                    net.minecraft.text.Text.literal("[SelfDestruct] Đã tắt tất cả module."), true);
-            }
-            toggle(); // tự tắt
+        if (!isActive() || triggered) return;
+        triggered = true;
+        for (Module m : Modules.get().getAll()) {
+            if (m == this) continue;
+            if (m.isActive()) m.toggle();
         }
+        if (mc.player != null) {
+            mc.player.sendMessage(
+                net.minecraft.text.Text.literal("[SelfDestruct] Đã tắt tất cả module."), true);
+        }
+        toggle();
     }
-
-    @Override
-    protected void onEnable() { triggered = false; }
 }
