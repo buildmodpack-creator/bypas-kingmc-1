@@ -2,6 +2,7 @@ package com.kingmc.addon;
 
 import com.kingmc.addon.category.KingMCCategory;
 import com.kingmc.addon.modules.*;
+import com.kingmc.addon.modules.pvp.*;
 import meteordevelopment.meteorclient.addons.MeteorAddon;
 import meteordevelopment.meteorclient.systems.modules.Modules;
 import org.slf4j.Logger;
@@ -20,6 +21,7 @@ public class KingMCAddon extends MeteorAddon {
     public void onInitialize() {
         LOG.info("KingMC Addon initializing...");
 
+        // Bypass
         Modules.get().add(new RaidESP());
         Modules.get().add(new SusChunkFinder());
         Modules.get().add(new AntiCheatBypass());
@@ -36,7 +38,15 @@ public class KingMCAddon extends MeteorAddon {
         Modules.get().add(new SeedCracker());
         Modules.get().add(new PacketFix());
 
-        LOG.info("KingMC Addon loaded — 15 modules registered.");
+        // PVP
+        Modules.get().add(new AimBot());
+        Modules.get().add(new KillAura());
+        Modules.get().add(new AnchorSafe());
+        Modules.get().add(new AnchorMacro());
+        Modules.get().add(new CrystalMacro());
+        Modules.get().add(new ElytraMaceSwap());
+
+        LOG.info("KingMC Addon loaded — 21 modules registered.");
     }
 
     @Override
