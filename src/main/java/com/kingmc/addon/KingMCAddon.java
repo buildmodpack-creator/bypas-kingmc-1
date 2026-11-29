@@ -15,6 +15,10 @@ public class KingMCAddon extends MeteorAddon {
     public void onInitialize() {
         LOG.info("KingMC Addon initializing...");
 
+        // Ép load KingMCCategory trước để category được register
+        var cat = KingMCCategory.CATEGORY;
+        LOG.info("Category registered: " + cat.name);
+
         Modules.get().add(new RaidESP());
         Modules.get().add(new SusChunkFinder());
         Modules.get().add(new AntiCheatBypass());
